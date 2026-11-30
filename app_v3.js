@@ -761,14 +761,41 @@ function clearForm() {
         "note"
     ).value = "";
 
-    window.currentPhoto =
-        null;
+    // Reset file input
+
+    const photoInput =
+        document.getElementById(
+            "foto"
+        );
+
+    if (photoInput) {
+
+        photoInput.value = "";
+
+    }
+
+    // Reset foto corrente
+
+    window.currentPhoto = null;
 
     createPhotoPreview(
         null,
         document.getElementById(
             "photoPreview"
         )
+    );
+
+    // Posizionamento cursore
+
+    document.getElementById(
+        "nome"
+    ).focus();
+
+    // Feedback utente
+
+    showMessage(
+        "Nuova scheda pronta",
+        "success"
     );
 
 }
